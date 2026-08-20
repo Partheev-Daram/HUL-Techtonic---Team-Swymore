@@ -30,3 +30,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# office temp lock files
+~$*
+
+# local-only media, not part of the repo
+video1362668608.mp4
