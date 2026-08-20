@@ -51,6 +51,7 @@ const REXONA_RESULT: PipelineResult = {
     trajectory: "Spiking",
     velocity: "+8.4k mentions/min across X + TikTok, doubling every ~12 min",
     responseWindow: "~6 hours before the meme peaks and fatigues",
+    trajectorySeries: [2, 3, 3, 5, 9, 14, 21, 29],
   },
   relevance: {
     brand: "Rexona (Sure / Degree)",
@@ -118,6 +119,7 @@ const DOVE_RESULT: PipelineResult = {
     trajectory: "Peaking",
     velocity: "+6.1k mentions/min, comment velocity outpacing views",
     responseWindow: "~10 hours before the conversation shifts to the next trend",
+    trajectorySeries: [3, 6, 11, 18, 24, 27, 28, 28],
   },
   relevance: {
     brand: "Dove",
@@ -185,6 +187,7 @@ const TRAGEDY_RESULT: PipelineResult = {
     trajectory: "Spiking",
     velocity: "+9.9k mentions/min — grief, tributes, and breaking news",
     responseWindow: "N/A — no brand response window exists",
+    trajectorySeries: [1, 2, 4, 9, 18, 30, 42, 55],
   },
   relevance: {
     brand: "—",

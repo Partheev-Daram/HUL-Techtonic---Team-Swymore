@@ -8,8 +8,11 @@ existing **listening** engine (People Data Centre) and its **generation** engine
 ready-to-ship creative in seconds — with governance built into the architecture, not
 bolted on. A human always makes the final call.
 
-This is not a chatbot or a dashboard. It's a **situation room**: already awake and
-watching when you arrive, occasionally flagging *this one matters*.
+The interface is an **insight-first dashboard** (Material-UI): a live six-engine
+pipeline where every engine — Moment, Relevance, Strategy, Generation, Governance,
+Approval — is a large card that states *what it does* and shows its full reasoning
+(trajectory + virality curve, animated fit score + safety verdict, per-market creative,
+risk tier + human checks, the approval gate). Nothing is hidden behind atmosphere.
 
 ---
 
@@ -73,30 +76,39 @@ in DEMO mode.)
 
 ```
 app/
-  layout.tsx              fonts, scanline + vignette overlays
-  page.tsx                the situation room (composition root, BLOCK effects)
-  globals.css             design system: palette, texture, typography
+  layout.tsx              fonts + ThemeRegistry
+  page.tsx                dashboard composition root (drawer, pipeline, cards)
+  globals.css             fonts + typewriter cursor + reduced-motion
   api/pipeline/route.ts   server-side Gemini call + total fixture fallback
-components/                Header, SignalFeed, Seam, SignalInput, AgentGraph,
-                           AgentStrip, AgentCard, GhostTimeline, AuditLog, HumanLoop
+components/
+  ThemeRegistry.tsx       client MUI provider (AppRouterCache + ThemeProvider)
+  AppTopBar / SidePanel / SignalFeedList / SignalInputCard
+  PipelineFlow            live 6-engine stepper (states, severing, pulses)
+  EngineCard              one big insight card per engine (6 bodies) — the centerpiece
+  FitScore / Sparkline / common (chips) / ApprovalActions / SpeedCard / AuditLogPanel
+  _legacy/                the v1 "situation-room" build, kept for reference
 lib/
+  theme.ts                MUI dark theme mapping the NEXUS palette
   fixtures.ts             3 hero scenarios + FEED_SIGNALS + GHOST_STAGES
-  systemPrompt.ts         the NEXUS six-agent system prompt (§9)
   usePipeline.ts          the orchestration engine (sequencing, timing, BLOCK, human loop)
-  types.ts  hooks.ts  audio.ts
+  systemPrompt.ts  types.ts  hooks.ts  audio.ts
 ```
 
-**Stack:** Next.js 14 (App Router) · TypeScript (strict) · Tailwind · Framer Motion ·
-Web Audio API (synthesized, no audio files).
+**Stack:** Next.js 14 (App Router) · TypeScript (strict) · **Material-UI v6** (emotion) ·
+Framer Motion · Web Audio API (synthesized, no audio files).
 
-**The six agents:** MOMENT → RELEVANCE → STRATEGY → GENERATION → GOVERNANCE → APPROVAL.
-On a `BLOCK` safety verdict the pipeline halts at Agent 2: the connector severs, agents
-3–5 go behind hazard stripes, and Agent 6 recommends **NO BRAND RESPONSE**.
+**The six engines:** MOMENT → RELEVANCE → STRATEGY → GENERATION → GOVERNANCE → APPROVAL.
+On a `BLOCK` safety verdict the creative engines (Strategy, Generation) halt — no brand
+content is produced — while Governance still assigns **Tier 3 + escalation checks** and
+Approval recommends **NO BRAND RESPONSE**. The pipeline stepper severs at engine 2.
+
+> The v1 dark "situation-room" build is preserved on the `main` branch and in
+> `components/_legacy/`. This MUI rebuild lives on the `mui-rebuild` branch.
 
 ---
 
 ## Notes
 
 - Sound is synthesized via the Web Audio API and **muted by default** — unmute in the header.
-- Respects `prefers-reduced-motion` (skips typewriter/pulses, keeps state changes instant).
-- Responsive: full situation-room on desktop; graceful stacked fallback on tablet/mobile.
+- Respects `prefers-reduced-motion`. Keyboard shortcuts: `1`/`2`/`3` run presets, `⌘/Ctrl+↵` runs.
+- Responsive: full dashboard on desktop; the scenario/feed rail collapses to a drawer on tablet/mobile.

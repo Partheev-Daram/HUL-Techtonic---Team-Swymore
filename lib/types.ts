@@ -12,6 +12,7 @@ export interface Moment {
   trajectory: Trajectory;
   velocity: string;
   responseWindow: string;
+  trajectorySeries?: number[]; // optional virality curve for the sparkline
 }
 
 export interface Relevance {
@@ -72,17 +73,61 @@ export type AgentState = "IDLE" | "RUNNING" | "COMPLETE" | "HALTED";
 export interface AgentDef {
   index: number; // 1-6
   id: AgentId;
-  label: string;
+  label: string; // short strip label
+  title: string; // full card title (matches the screenshots)
   blurb: string; // one-line description of what it outputs
+  role: string; // what this engine actually does — shown on each card
 }
 
 export const AGENTS: AgentDef[] = [
-  { index: 1, id: "MOMENT", label: "MOMENT", blurb: "Characterise the signal" },
-  { index: 2, id: "RELEVANCE", label: "RELEVANCE", blurb: "Brand fit + safety verdict" },
-  { index: 3, id: "STRATEGY", label: "STRATEGY", blurb: "Format, hook, markets" },
-  { index: 4, id: "GENERATION", label: "GEN", blurb: "Per-market creative" },
-  { index: 5, id: "GOVERNANCE", label: "GOV", blurb: "Risk tier + human checks" },
-  { index: 6, id: "APPROVAL", label: "APPROVAL", blurb: "The single decision" },
+  {
+    index: 1,
+    id: "MOMENT",
+    label: "MOMENT",
+    title: "Moment Characterisation",
+    blurb: "Characterise the signal",
+    role: "Reads the raw signal and characterises the cultural moment — its virality trajectory, velocity, and how long the response window stays open.",
+  },
+  {
+    index: 2,
+    id: "RELEVANCE",
+    label: "RELEVANCE",
+    title: "Brand Relevance",
+    blurb: "Brand fit + safety verdict",
+    role: "Matches the moment to the most relevant Unilever brand, scores fit, checks tagline alignment, and issues the safety verdict that governs everything downstream.",
+  },
+  {
+    index: 3,
+    id: "STRATEGY",
+    label: "STRATEGY",
+    title: "Strategy & Playbook",
+    blurb: "Format, hook, markets",
+    role: "Turns an approved-to-proceed moment into a plan — the content format, the message hook, and the priority markets to activate.",
+  },
+  {
+    index: 4,
+    id: "GENERATION",
+    label: "GEN",
+    title: "Generated Assets (Pre-Viz)",
+    blurb: "Per-market creative",
+    role: "Produces ready-to-post, rights-safe creative for each priority market — a localized caption and a visual brief per platform.",
+  },
+  {
+    index: 5,
+    id: "GOVERNANCE",
+    label: "GOV",
+    title: "Risk & Governance",
+    blurb: "Risk tier + human checks",
+    role: "Assigns a risk tier and lists exactly what a human must verify before anything ships — legal, brand, and rights checks.",
+  },
+  {
+    index: 6,
+    id: "APPROVAL",
+    label: "APPROVAL",
+    title: "Approval Gate",
+    blurb: "The single decision",
+    role: "Summarises the one decision a human must make. NEXUS never auto-publishes — a person always holds the final gate.",
+  },
 ];
 
 // ------------------------------------------------------------

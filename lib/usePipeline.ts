@@ -170,8 +170,11 @@ export function usePipeline() {
         if (myId !== runId.current) return;
         const agent = AGENTS[i];
 
-        // BLOCK: agents 3,4,5 are halted; agent 6 still runs (recommendation).
-        if (isBlock && (agent.id === "STRATEGY" || agent.id === "GENERATION" || agent.id === "GOVERNANCE")) {
+        // BLOCK: the creative engines (Strategy, Generation) are halted — no
+        // brand content is produced. Governance (5) and Approval (6) still run:
+        // governance assigns the escalation tier + checks, approval recommends
+        // no response. That escalation reasoning is the whole point of the halt.
+        if (isBlock && (agent.id === "STRATEGY" || agent.id === "GENERATION")) {
           setAgent(agent.id, "HALTED");
           continue;
         }

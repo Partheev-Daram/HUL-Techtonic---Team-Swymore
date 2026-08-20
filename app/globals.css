@@ -1,202 +1,33 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Minimal globals — MUI CssBaseline + theme handle the rest.
+   (Tailwind was removed in the MUI rebuild.) */
 
-/* ============================================================
-   NEXUS DESIGN SYSTEM — §2.1 Palette
-   ============================================================ */
 :root {
-  --void: #05070d; /* page background */
-  --surface: #0b101c; /* panel fill */
-  --surface-hi: #121a2b; /* raised panel / hover */
-  --rule: #1e293f; /* 1px borders, grid lines */
-
-  --signal: #00e5a0; /* active, complete, healthy */
-  --alert: #ff3b5c; /* BLOCK, halt, severed */
-  --caution: #ffb020; /* CAUTION, tier 2, warnings */
-  --trace: #4da6ff; /* data connectors, sparklines */
-
-  --text: #c9d1e0; /* primary */
-  --text-dim: #6b7a99; /* labels, secondary */
-  --text-ghost: #2e3a52; /* idle/noise signals, disabled */
+  --font-space-grotesk: "Space Grotesk", system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* ============================================================
-   BASE
-   ============================================================ */
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  padding: 0;
-  margin: 0;
-  background: var(--void);
-  color: var(--text);
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-::selection {
-  background: rgba(0, 229, 160, 0.22);
-  color: #fff;
-}
-
-/* Tabular numerals everywhere numbers count */
-.tnum {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum";
-}
-
-/* ============================================================
-   §2.3 TEXTURE & ATMOSPHERE — fixed overlays
-   ============================================================ */
-.fx-scanlines {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.025) 0px,
-    rgba(255, 255, 255, 0.025) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
-
-.fx-vignette {
-  position: fixed;
-  inset: 0;
-  z-index: 51;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 55%,
-    rgba(0, 0, 0, 0.55) 100%
-  );
-}
-
-/* BLOCK-state red vignette — only mounts in §6 halt sequence */
-.fx-alert-vignette {
-  position: fixed;
-  inset: 0;
-  z-index: 52;
-  pointer-events: none;
-  box-shadow: inset 0 0 240px 40px rgba(255, 59, 92, 0.28);
-}
-
-/* Global desaturation wrapper toggled during BLOCK */
-.saturate-normal {
-  filter: saturate(1);
-  transition: filter 400ms ease;
-}
-.saturate-halt {
-  filter: saturate(0.3);
-  transition: filter 400ms ease;
-}
-
-/* ============================================================
-   §2.2 TYPOGRAPHY UTILITIES
-   ============================================================ */
-.label {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 11px;
-  line-height: 1.2;
-  color: var(--text-dim);
-}
-
-.display {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-}
-
-.telemetry {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Generated captions — the creative OUTPUT, visually distinct from telemetry */
-.creative-caption {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  font-style: italic;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--text);
-}
-
-/* ============================================================
-   PANELS — §2.3 instrumentation, not consumer app
-   ============================================================ */
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-}
-
-.panel-active {
-  box-shadow: inset 0 0 24px rgba(0, 229, 160, 0.06);
-}
-
-/* Hazard stripes for HALTED nodes (§5 node states / §6) */
-.hazard-stripes {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(255, 59, 92, 0.08) 0px,
-    rgba(255, 59, 92, 0.08) 10px,
-    transparent 10px,
-    transparent 20px
-  );
-}
-
-/* Block cursor for typewriter (§2.4) */
+/* Block cursor for the typewriter reveal (used by the Typed helper). */
 .type-cursor {
   display: inline-block;
   width: 0.55em;
   height: 1.05em;
   margin-left: 1px;
-  background: var(--signal);
+  background: #00e5a0;
   vertical-align: text-bottom;
-  animation: blink 1s step-end infinite;
+  animation: nexus-blink 1s step-end infinite;
 }
 
-/* Thin scrollbars, war-room style */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule) transparent;
-}
-*::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-*::-webkit-scrollbar-thumb {
-  background: var(--rule);
-  border-radius: 0;
-}
-*::-webkit-scrollbar-track {
-  background: transparent;
+@keyframes nexus-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
-/* Focus visibility (§Phase 7) */
-:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
-}
-
-/* ============================================================
-   §2.4 REDUCED MOTION — skip typewriter & pulses, keep state changes
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
